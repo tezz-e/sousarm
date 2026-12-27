@@ -1,0 +1,277 @@
+<?xml version="1.0"?>
+<robot name="sousarm_hotplate_stove">
+  <!-- Countertop top surface is z = 0.000 m; SO-101 base mounts at (0, 0, 0) facing +X toward the stove front panel -->
+
+  <material name="mat_counter">
+    <color rgba="0.86 0.85 0.82 1.0"/>
+  </material>
+  <material name="mat_stove_white">
+    <color rgba="0.95 0.95 0.93 1.0"/>
+  </material>
+  <material name="mat_rubber">
+    <color rgba="0.10 0.10 0.11 1.0"/>
+  </material>
+  <material name="mat_chrome">
+    <color rgba="0.78 0.80 0.83 1.0"/>
+  </material>
+  <material name="mat_coil_off">
+    <color rgba="0.16 0.16 0.18 1.0"/>
+  </material>
+  <material name="mat_coil_on">
+    <color rgba="0.48 0.16 0.09 1.0"/>
+  </material>
+  <material name="mat_pot_dark">
+    <color rgba="0.12 0.12 0.14 1.0"/>
+  </material>
+  <material name="mat_handle">
+    <color rgba="0.09 0.09 0.10 1.0"/>
+  </material>
+  <material name="mat_foam">
+    <color rgba="0.98 0.97 0.93 1.0"/>
+  </material>
+  <material name="mat_knob_black">
+    <color rgba="0.08 0.08 0.09 1.0"/>
+  </material>
+  <material name="mat_led_on">
+    <color rgba="0.95 0.15 0.10 1.0"/>
+  </material>
+  <material name="mat_led_off">
+    <color rgba="0.32 0.08 0.08 1.0"/>
+  </material>
+  <material name="mat_ceramic">
+    <color rgba="0.92 0.90 0.85 1.0"/>
+  </material>
+  <material name="mat_wood">
+    <color rgba="0.68 0.43 0.20 1.0"/>
+  </material>
+  <material name="mat_collar">
+    <color rgba="0.22 0.24 0.28 1.0"/>
+  </material>
+
+  <!-- Light stone countertop slab (top at z = 0.000) -->
+  <link name="countertop_link">
+    <inertial>
+      <origin xyz="0.20 0.0 -0.020" rpy="0 0 0"/>
+      <mass value="18.0"/>
+      <inertia ixx="0.50" ixy="0.0" ixz="0.0" iyy="0.55" iyz="0.0" izz="1.05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.20 0.0 -0.020" rpy="0 0 0"/>
+      <geometry><box size="0.72 0.72 0.040"/></geometry>
+      <material name="mat_counter"/>
+    </visual>
+    <collision>
+      <origin xyz="0.20 0.0 -0.020" rpy="0 0 0"/>
+      <geometry><box size="0.72 0.72 0.040"/></geometry>
+    </collision>
+  </link>
+
+  <!-- White Enameled Dual-Burner Hotplate Chassis (front face at x = 0.140, center at x = 0.240) -->
+  <link name="stove_chassis_link">
+    <inertial>
+      <origin xyz="0 0 0.040" rpy="0 0 0"/>
+      <mass value="2.8"/>
+      <inertia ixx="0.038" ixy="0" ixz="0" iyy="0.010" iyz="0" izz="0.046"/>
+    </inertial>
+    <!-- 4 black rubber feet (z = 0.000 .. 0.012) -->
+    <visual><origin xyz="-0.075 -0.170 0.006" rpy="0 0 0"/><geometry><cylinder radius="0.012" length="0.012"/></geometry><material name="mat_rubber"/></visual>
+    <visual><origin xyz=" 0.075 -0.170 0.006" rpy="0 0 0"/><geometry><cylinder radius="0.012" length="0.012"/></geometry><material name="mat_rubber"/></visual>
+    <visual><origin xyz="-0.075  0.170 0.006" rpy="0 0 0"/><geometry><cylinder radius="0.012" length="0.012"/></geometry><material name="mat_rubber"/></visual>
+    <visual><origin xyz=" 0.075  0.170 0.006" rpy="0 0 0"/><geometry><cylinder radius="0.012" length="0.012"/></geometry><material name="mat_rubber"/></visual>
+
+    <!-- Rounded stamped metal body (z = 0.012 .. 0.068) -->
+    <visual>
+      <origin xyz="0 0 0.012" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/stove_chassis.stl"/></geometry>
+      <material name="mat_stove_white"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.040" rpy="0 0 0"/>
+      <geometry><box size="0.200 0.400 0.056"/></geometry>
+    </collision>
+
+    <!-- Front panel indicator LEDs and center brand badge (on -X face at x = -0.100) -->
+    <visual>
+      <origin xyz="-0.1005 0.040 0.040" rpy="0 1.5707963 0"/>
+      <geometry><cylinder radius="0.0045" length="0.003"/></geometry>
+      <material name="mat_led_on"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.1005 -0.040 0.040" rpy="0 1.5707963 0"/>
+      <geometry><cylinder radius="0.0045" length="0.003"/></geometry>
+      <material name="mat_led_off"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.1005 0.0 0.040" rpy="0 0 0"/>
+      <geometry><box size="0.002 0.032 0.008"/></geometry>
+      <material name="mat_rubber"/>
+    </visual>
+
+    <!-- Left Burner (empty spiral coil showing iconic stove look) at y = -0.095 -->
+    <visual>
+      <origin xyz="0 -0.095 0.068" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/drip_bowl.stl"/></geometry>
+      <material name="mat_chrome"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.095 0.068" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/burner_coil.stl"/></geometry>
+      <material name="mat_coil_off"/>
+    </visual>
+
+    <!-- Right Burner (active coil beneath cooking pot) at y = +0.095 -->
+    <visual>
+      <origin xyz="0 0.095 0.068" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/drip_bowl.stl"/></geometry>
+      <material name="mat_chrome"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0.095 0.068" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/burner_coil.stl"/></geometry>
+      <material name="mat_coil_on"/>
+    </visual>
+
+    <!-- Static left knob bezel & dial (OFF reference) at y = -0.095 on front panel -->
+    <visual>
+      <origin xyz="-0.100 -0.095 0.040" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/stove_knob.stl"/></geometry>
+      <material name="mat_knob_black"/>
+    </visual>
+  </link>
+
+  <joint name="stove_mount_joint" type="fixed">
+    <parent link="countertop_link"/>
+    <child link="stove_chassis_link"/>
+    <origin xyz="0.240 0.0 0.0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Active Front-Panel Rotary Knob (facing -X directly toward SO-101!) -->
+  <link name="stove_knob_link">
+    <inertial>
+      <origin xyz="-0.016 0 0" rpy="0 0 0"/>
+      <mass value="0.04"/>
+      <inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/stove_knob.stl"/></geometry>
+      <material name="mat_knob_black"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.021 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.026 0.011 0.037"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="stove_knob_joint" type="revolute">
+    <parent link="stove_chassis_link"/>
+    <child link="stove_knob_link"/>
+    <origin xyz="-0.100 0.095 0.040" rpy="0 0 0"/>
+    <!-- Rotates around front-panel axis -X: 0 rad (OFF, vertical rib) .. +pi/2 (HIGH, horizontal rib) -->
+    <axis xyz="-1 0 0"/>
+    <limit lower="0.0" upper="1.5707963" effort="0.5" velocity="3.0"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+
+  <!-- Smooth Revolved Dark Nonstick Saucepan on Right Burner (z = 0.080 .. 0.165) -->
+  <link name="pot_link">
+    <inertial>
+      <origin xyz="0 0 0.035" rpy="0 0 0"/>
+      <mass value="0.85"/>
+      <inertia ixx="0.002" ixy="0" ixz="0" iyy="0.002" iyz="0" izz="0.003"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/cooking_pot.stl"/></geometry>
+      <material name="mat_pot_dark"/>
+    </visual>
+    <!-- Side bakelite handle pointing +Y away from SO-101 arm -->
+    <visual>
+      <origin xyz="0 0.128 0.068" rpy="1.42 0 0"/>
+      <geometry><cylinder radius="0.011" length="0.115"/></geometry>
+      <material name="mat_handle"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0.078 0.062" rpy="0 0 0"/>
+      <geometry><box size="0.022 0.020 0.018"/></geometry>
+      <material name="mat_chrome"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.005" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.074" length="0.010"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="pot_mount_joint" type="fixed">
+    <parent link="stove_chassis_link"/>
+    <child link="pot_link"/>
+    <origin xyz="0.0 0.095 0.080" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Rising White Milk/Starch Foam Disk inside saucepan -->
+  <link name="foam_disk_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="0.00008" ixy="0" ixz="0" iyy="0.00008" iyz="0" izz="0.00015"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.067" length="0.010"/></geometry>
+      <material name="mat_foam"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.067" length="0.010"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="foam_height_joint" type="prismatic">
+    <parent link="pot_link"/>
+    <child link="foam_disk_link"/>
+    <origin xyz="0 0 0.020" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="0.0" upper="0.065" effort="2.0" velocity="0.05"/>
+    <dynamics damping="0.8"/>
+  </joint>
+
+  <!-- Ceramic Spoon Rest + Collared Wooden Spoon (left of stove, clear of heat) -->
+  <link name="spoon_rest_link">
+    <inertial>
+      <origin xyz="0 0 0.008" rpy="0 0 0"/>
+      <mass value="0.25"/>
+      <inertia ixx="0.0002" ixy="0" ixz="0" iyy="0.0004" iyz="0" izz="0.0006"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/spoon_rest.stl"/></geometry>
+      <material name="mat_ceramic"/>
+    </visual>
+    <!-- Wooden spoon resting on ceramic pad with flat hex collar sleeve -->
+    <visual>
+      <origin xyz="-0.005 0 0.018" rpy="0 1.5707963 0"/>
+      <geometry><cylinder radius="0.0055" length="0.160"/></geometry>
+      <material name="mat_wood"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.030 0 0.019" rpy="0 0 0"/>
+      <geometry><box size="0.028 0.016 0.016"/></geometry>
+      <material name="mat_collar"/>
+    </visual>
+    <visual>
+      <origin xyz="0.080 0 0.017" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.022" length="0.006"/></geometry>
+      <material name="mat_wood"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.006" rpy="0 0 0"/>
+      <geometry><box size="0.145 0.078 0.012"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="spoon_rest_mount_joint" type="fixed">
+    <parent link="countertop_link"/>
+    <child link="spoon_rest_link"/>
+    <origin xyz="0.190 -0.275 0.0" rpy="0 0 0"/>
+  </joint>
+</robot>

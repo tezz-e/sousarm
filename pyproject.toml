@@ -1,0 +1,30 @@
+[project]
+name = "sousarm101"
+version = "0.1.0"
+description = "Autonomous stove-side cooking assistant on SO-101 with Cyberwave digital twin & MuJoCo boil-over prevention"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "cyberwave",
+    "mujoco>=3.2",
+    "numpy>=1.26",
+    "opencv-python>=4.10",
+    "python-dotenv>=1.0",
+    "scipy>=1.13",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

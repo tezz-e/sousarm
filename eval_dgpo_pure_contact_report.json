@@ -1,0 +1,354 @@
+{
+  "weights": "sousarm_knob_bc_v4_weights.npz",
+  "simulator": "CPU MuJoCo pure contact physics (NO stove_knob_act, NO scripted coupling)",
+  "episodes": 20,
+  "success_count": 0,
+  "success_rate_pct": 0.0,
+  "grasp_confirmed_count": 0,
+  "mean_peak_current_ma": 149.0,
+  "mean_final_knob_deg": 82.46,
+  "median_final_knob_deg": 82.08,
+  "min_ee_z_m": 0.2346,
+  "results": [
+    {
+      "episode": 0,
+      "success": false,
+      "grasp_confirmed": false,
+      "peak_current_ma": 148.3,
+      "stove_offset_m": [
+        -0.0096,
+        0.0042
+      ],
+      "damping": 0.171,
+      "init_knob_deg": 78.5,
+      "final_knob_deg": 78.48,
+      "min_knob_deg": 78.48,
+      "min_dist_mm": 194.18,
+      "min_ee_z_m": 0.2411,
+      "steps": 120
+    },
+    {
+      "episode": 1,
+      "success": false,
+      "grasp_confirmed": false,
+      "peak_current_ma": 157.6,
+      "stove_offset_m": [
+        -0.0061,
+        0.014
+      ],
+      "damping": 0.127,
+      "init_knob_deg": 82.3,
+      "final_knob_deg": 82.28,
+      "min_knob_deg": 82.28,
+      "min_dist_mm": 205.42,
+      "min_ee_z_m": 0.2546,
+      "steps": 120
+    },
+    {
+      "episode": 2,
+      "success": false,
+      "grasp_confirmed": false,
+      "peak_current_ma": 135.3,
+      "stove_offset_m": [
+        -0.0067,
+        -0.0082
+      ],
+      "damping": 0.107,
+      "init_knob_deg": 81.1,
+      "final_knob_deg": 81.11,
+      "min_knob_deg": 81.11,
+      "min_dist_mm": 191.54,
+      "min_ee_z_m": 0.2375,
+      "steps": 120
+    },
+    {
+      "episode": 3,
+      "success": false,
+      "grasp_confirmed": false,
+      "peak_current_ma": 148.4,
+      "stove_offset_m": [
+        0.0028,
+        -0.0019
+      ],
+      "damping": 0.213,
+      "init_knob_deg": 80.8,
+      "final_knob_deg": 80.83,
+      "min_knob_deg": 80.83,
+      "min_dist_mm": 193.9,
+      "min_ee_z_m": 0.2366,
+      "steps": 120
+    },
+    {
+      "episode": 4,
+      "success": false,
+      "grasp_confirmed": false,
+      "peak_current_ma": 163.2,
+      "stove_offset_m": [
+        0.0019,
+        -0.002
+      ],
+      "damping": 0.112,
+      "init_knob_deg": 85.8,
+      "final_knob_deg": 85.81,
+      "min_knob_deg": 85.81,
+      "min_dist_mm": 201.78,
+      "min_ee_z_m": 0.2484,
+      "steps": 120
+    },
+    {
+      "episode": 5,
+      "success": false,
+      "grasp_confirmed": false,
+      "peak_current_ma": 138.9,
+      "stove_offset_m": [
+        -0.0002,
+        0.0024
+      ],
+      "damping": 0.149,
+      "init_knob_deg": 81.9,
+      "final_knob_deg": 81.88,
+      "min_knob_deg": 81.88,
+      "min_dist_mm": 202.21,
+      "min_ee_z_m": 0.2472,
+      "steps": 120
+    },
+    {
+      "episode": 6,
+      "success": false,
+      "grasp_confirmed": false,
+      "peak_current_ma": 164.3,
+      "stove_offset_m": [
+        -0.0009,
+        0.0053
+      ],
+      "damping": 0.15,
+      "init_knob_deg": 80.6,
+      "final_knob_deg": 80.57,
+      "min_knob_deg": 80.57,
+      "min_dist_mm": 202.95,
+      "min_ee_z_m": 0.2481,
+      "steps": 120
+    },
+    {
+      "episode": 7,
+      "success": false,
+      "grasp_confirmed": false,
+      "peak_current_ma": 173.7,
+      "stove_offset_m": [
+        -0.0122,
+        0.0121
+      ],
+      "damping": 0.138,
+      "init_knob_deg": 83.9,
+      "final_knob_deg": 83.94,
+      "min_knob_deg": 83.94,
+      "min_dist_mm": 206.2,
+      "min_ee_z_m": 0.2559,
+      "steps": 120
+    },
+    {
+      "episode": 8,
+      "success": false,
+      "grasp_confirmed": false,
+      "peak_current_ma": 163.1,
+      "stove_offset_m": [
+        0.0082,
+        0.0138
+      ],
+      "damping": 0.119,
+      "init_knob_deg": 80.2,
+      "final_knob_deg": 80.17,
+      "min_knob_deg": 80.17,
+      "min_dist_mm": 207.9,
+      "min_ee_z_m": 0.2536,
+      "steps": 120
+    },
+    {
+      "episode": 9,
+      "success": false,
+      "grasp_confirmed": false,
+      "peak_current_ma": 153.9,
+      "stove_offset_m": [
+        0.0052,
+        -0.0004
+      ],
+      "damping": 0.205,
+      "init_knob_deg": 83.9,
+      "final_knob_deg": 83.9,
+      "min_knob_deg": 83.9,
+      "min_dist_mm": 192.94,
+      "min_ee_z_m": 0.2346,
+      "steps": 120
+    },
+    {
+      "episode": 10,
+      "success": false,
+      "grasp_confirmed": false,
+      "peak_current_ma": 142.9,
+      "stove_offset_m": [
+        0.0126,
+        -0.0094
+      ],
+      "damping": 0.113,
+      "init_knob_deg": 88.8,
+      "final_knob_deg": 88.84,
+      "min_knob_deg": 88.84,
+      "min_dist_mm": 203.66,
+      "min_ee_z_m": 0.2501,
+      "steps": 120
+    },
+    {
+      "episode": 11,
+      "success": false,
+      "grasp_confirmed": false,
+      "peak_current_ma": 154.6,
+      "stove_offset_m": [
+        0.003,
+        0.0094
+      ],
+      "damping": 0.2,
+      "init_knob_deg": 84.5,
+      "final_knob_deg": 84.5,
+      "min_knob_deg": 84.5,
+      "min_dist_mm": 199.31,
+      "min_ee_z_m": 0.2377,
+      "steps": 120
+    },
+    {
+      "episode": 12,
+      "success": false,
+      "grasp_confirmed": false,
+      "peak_current_ma": 151.5,
+      "stove_offset_m": [
+        0.0039,
+        -0.0054
+      ],
+      "damping": 0.092,
+      "init_knob_deg": 76.5,
+      "final_knob_deg": 76.46,
+      "min_knob_deg": 76.46,
+      "min_dist_mm": 200.39,
+      "min_ee_z_m": 0.2465,
+      "steps": 120
+    },
+    {
+      "episode": 13,
+      "success": false,
+      "grasp_confirmed": false,
+      "peak_current_ma": 133.0,
+      "stove_offset_m": [
+        0.0016,
+        -0.008
+      ],
+      "damping": 0.096,
+      "init_knob_deg": 80.4,
+      "final_knob_deg": 80.39,
+      "min_knob_deg": 80.39,
+      "min_dist_mm": 198.29,
+      "min_ee_z_m": 0.2447,
+      "steps": 120
+    },
+    {
+      "episode": 14,
+      "success": false,
+      "grasp_confirmed": false,
+      "peak_current_ma": 149.9,
+      "stove_offset_m": [
+        0.0049,
+        0.0096
+      ],
+      "damping": 0.11,
+      "init_knob_deg": 88.5,
+      "final_knob_deg": 88.45,
+      "min_knob_deg": 88.45,
+      "min_dist_mm": 202.2,
+      "min_ee_z_m": 0.2441,
+      "steps": 120
+    },
+    {
+      "episode": 15,
+      "success": false,
+      "grasp_confirmed": false,
+      "peak_current_ma": 164.1,
+      "stove_offset_m": [
+        0.0045,
+        0.0065
+      ],
+      "damping": 0.129,
+      "init_knob_deg": 77.4,
+      "final_knob_deg": 77.42,
+      "min_knob_deg": 77.42,
+      "min_dist_mm": 201.29,
+      "min_ee_z_m": 0.2445,
+      "steps": 120
+    },
+    {
+      "episode": 16,
+      "success": false,
+      "grasp_confirmed": false,
+      "peak_current_ma": 85.8,
+      "stove_offset_m": [
+        0.0139,
+        -0.0085
+      ],
+      "damping": 0.162,
+      "init_knob_deg": 80.5,
+      "final_knob_deg": 80.46,
+      "min_knob_deg": 80.46,
+      "min_dist_mm": 238.48,
+      "min_ee_z_m": 0.2656,
+      "steps": 120
+    },
+    {
+      "episode": 17,
+      "success": false,
+      "grasp_confirmed": false,
+      "peak_current_ma": 128.4,
+      "stove_offset_m": [
+        -0.0078,
+        0.005
+      ],
+      "damping": 0.141,
+      "init_knob_deg": 83.8,
+      "final_knob_deg": 83.76,
+      "min_knob_deg": 83.76,
+      "min_dist_mm": 200.27,
+      "min_ee_z_m": 0.2496,
+      "steps": 120
+    },
+    {
+      "episode": 18,
+      "success": false,
+      "grasp_confirmed": false,
+      "peak_current_ma": 159.9,
+      "stove_offset_m": [
+        -0.0078,
+        0.0084
+      ],
+      "damping": 0.109,
+      "init_knob_deg": 82.5,
+      "final_knob_deg": 82.52,
+      "min_knob_deg": 82.52,
+      "min_dist_mm": 196.45,
+      "min_ee_z_m": 0.2448,
+      "steps": 120
+    },
+    {
+      "episode": 19,
+      "success": false,
+      "grasp_confirmed": false,
+      "peak_current_ma": 162.8,
+      "stove_offset_m": [
+        -0.0049,
+        0.002
+      ],
+      "damping": 0.121,
+      "init_knob_deg": 87.4,
+      "final_knob_deg": 87.36,
+      "min_knob_deg": 87.36,
+      "min_dist_mm": 199.0,
+      "min_ee_z_m": 0.2453,
+      "steps": 120
+    }
+  ]
+}

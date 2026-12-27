@@ -1,0 +1,187 @@
+{
+  "model": "yoloe-11s-seg.pt (zero-shot, NO HSV fallback)",
+  "total_images": 7,
+  "pot_detection_accuracy": "7/7",
+  "flame_check_accuracy": "4/5",
+  "results": [
+    {
+      "image": "artifacts\\flame_check_lit_gas.png",
+      "kind": "lit_gas_stove",
+      "n_detections": 4,
+      "detections": [
+        {
+          "label": "cooking_pot",
+          "conf": 0.85,
+          "has_mask": true
+        },
+        {
+          "label": "cooking_pot",
+          "conf": 0.84,
+          "has_mask": true
+        },
+        {
+          "label": "cooking_pot",
+          "conf": 0.68,
+          "has_mask": true
+        },
+        {
+          "label": "cooking_pot",
+          "conf": 0.32,
+          "has_mask": true
+        }
+      ],
+      "pot_detected": true,
+      "pot_ok": true,
+      "pot_roi_source": "yoloe_mask",
+      "foam_ratio_pct": 0.0,
+      "flame_detected": true,
+      "blue_pct": 3.04,
+      "orange_pct": 0.0,
+      "flame_ok": true,
+      "knob_checks": []
+    },
+    {
+      "image": "artifacts\\flame_check_unlit_gas.png",
+      "kind": "unlit_gas_stove",
+      "n_detections": 1,
+      "detections": [
+        {
+          "label": "stove_knob",
+          "conf": 0.27,
+          "has_mask": true
+        }
+      ],
+      "pot_detected": false,
+      "pot_ok": true,
+      "pot_roi_source": "none",
+      "foam_ratio_pct": null,
+      "flame_detected": false,
+      "blue_pct": 0.0,
+      "orange_pct": 0.0,
+      "flame_ok": true,
+      "knob_checks": [
+        {
+          "conf": 0.27,
+          "is_on": false,
+          "axis_deg": 119.1,
+          "reason": "no_elongated_fin_detected_led_dark"
+        }
+      ]
+    },
+    {
+      "image": "artifacts\\real_world_eval\\milk_boiling_over_induction.jpg",
+      "kind": "milk_boiling_over",
+      "n_detections": 1,
+      "detections": [
+        {
+          "label": "cooking_pot",
+          "conf": 0.63,
+          "has_mask": true
+        }
+      ],
+      "pot_detected": true,
+      "pot_ok": true,
+      "pot_roi_source": "yoloe_mask",
+      "foam_ratio_pct": 32.1,
+      "flame_detected": true,
+      "blue_pct": 1.68,
+      "orange_pct": 2.89,
+      "flame_ok": true,
+      "knob_checks": []
+    },
+    {
+      "image": "artifacts\\real_world_eval\\milk_on_stove.jpg",
+      "kind": "milk_on_stove",
+      "n_detections": 3,
+      "detections": [
+        {
+          "label": "cooking_pot",
+          "conf": 0.38,
+          "has_mask": true
+        },
+        {
+          "label": "stove_knob",
+          "conf": 0.32,
+          "has_mask": true
+        },
+        {
+          "label": "boiling_milk_pot",
+          "conf": 0.21,
+          "has_mask": true
+        }
+      ],
+      "pot_detected": true,
+      "pot_ok": true,
+      "pot_roi_source": "yoloe_mask",
+      "foam_ratio_pct": 26.7,
+      "flame_detected": false,
+      "blue_pct": 0.0,
+      "orange_pct": 0.11,
+      "flame_ok": null,
+      "knob_checks": [
+        {
+          "conf": 0.32,
+          "is_on": false,
+          "axis_deg": 90.0,
+          "reason": "pointer_aligned_off (0.0\u00b0 from OFF) & led_dark"
+        }
+      ]
+    },
+    {
+      "image": "artifacts\\real_world_eval\\steam_boiling_pot.jpg",
+      "kind": "stainless_pot_steam",
+      "n_detections": 2,
+      "detections": [
+        {
+          "label": "cooking_pot",
+          "conf": 0.67,
+          "has_mask": true
+        },
+        {
+          "label": "cooking_pot",
+          "conf": 0.28,
+          "has_mask": true
+        }
+      ],
+      "pot_detected": true,
+      "pot_ok": true,
+      "pot_roi_source": "yoloe_mask",
+      "foam_ratio_pct": 34.6,
+      "flame_detected": false,
+      "blue_pct": 0.0,
+      "orange_pct": 0.0,
+      "flame_ok": null,
+      "knob_checks": []
+    },
+    {
+      "image": "artifacts\\real_world_eval\\electric_coil_hotplate.jpg",
+      "kind": "electric_coil_unlit",
+      "n_detections": 0,
+      "detections": [],
+      "pot_detected": false,
+      "pot_ok": true,
+      "pot_roi_source": "none",
+      "foam_ratio_pct": null,
+      "flame_detected": true,
+      "blue_pct": 3.57,
+      "orange_pct": 2.03,
+      "flame_ok": false,
+      "knob_checks": []
+    },
+    {
+      "image": "artifacts\\real_world_eval\\electric_stove.jpg",
+      "kind": "electric_stove_overview",
+      "n_detections": 0,
+      "detections": [],
+      "pot_detected": false,
+      "pot_ok": true,
+      "pot_roi_source": "none",
+      "foam_ratio_pct": null,
+      "flame_detected": false,
+      "blue_pct": 0.0,
+      "orange_pct": 0.5,
+      "flame_ok": true,
+      "knob_checks": []
+    }
+  ]
+}

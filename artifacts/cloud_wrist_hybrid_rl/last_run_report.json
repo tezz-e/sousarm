@@ -1,0 +1,82 @@
+{
+  "status": "ok",
+  "controller": "hybrid_rl",
+  "detector": "HsvSimDetector",
+  "detector_sources": {},
+  "scene_memory": {
+    "milk_carton": [
+      0.3301,
+      0.2342,
+      0.18
+    ],
+    "cooking_pot": [
+      0.3775,
+      0.0762,
+      0.18
+    ],
+    "stove_knob": [
+      -0.0649,
+      0.2902,
+      0.08
+    ],
+    "spice_jar": [
+      0.2963,
+      -0.1745,
+      0.124
+    ],
+    "burner_coil": [
+      0.1255,
+      0.0539,
+      0.122
+    ]
+  },
+  "pot_roi": {
+    "cx": 289,
+    "cy": 248,
+    "radius": 49,
+    "radius_y": 93,
+    "angle_deg": 84.3
+  },
+  "foam_readings": [
+    0.316,
+    0.345,
+    0.343,
+    0.365,
+    0.386,
+    0.411,
+    0.442,
+    0.809,
+    0.803
+  ],
+  "breach_confirmed": true,
+  "rl_stats": {
+    "controller": "hybrid_rl",
+    "steps": 26,
+    "grasp_confirmed": true,
+    "peak_current_ma": 1328.1,
+    "peak_stall_deg": 9.55,
+    "min_dist_mm": 21.25,
+    "min_ee_z_m": 0.0748,
+    "non_knob_contacts": 0,
+    "final_knob_deg": 1.0
+  },
+  "flame_peek": {
+    "flame_detected": false,
+    "blue_flame_ratio": 0.0,
+    "orange_flame_ratio": 0.0,
+    "reason": "no_flame_or_glow_detected"
+  },
+  "milk_settle": {
+    "settled": true,
+    "after_ratio": 0.316,
+    "reason": "settled below 40% (80.3% -> 31.6%)"
+  },
+  "alert": {
+    "name": "BoilOverPrevented",
+    "severity": "info",
+    "verified": true,
+    "description": "Knob: 90\u00b0 \u2192 1.0\u00b0 (OFF)\nBurner coil glow: OFF\nMilk foam: 80% \u2192 32% (settled below 40%)\nController: MJX Contact-RL (local twin)\nUnintended contacts: 0"
+  },
+  "final_knob_deg": 1.0,
+  "storyboard": "artifacts\\cloud_wrist_hybrid_rl\\cloud_wrist_hybrid_rl_storyboard.png"
+}

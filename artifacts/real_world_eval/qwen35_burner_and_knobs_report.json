@@ -1,0 +1,81 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "gpu": "Colab T4 (fresh VM)",
+  "burner_active_accuracy": "5/5 (100%)",
+  "knob_on_off_accuracy": "2/4 (50%)",
+  "note": "Saved verbatim from Colab stdout after transient DNS error on download; VM terminated cleanly.",
+  "results": [
+    {
+      "image": "lit_gas_stove",
+      "kind": "burner",
+      "expected": true,
+      "parsed_burner_active": true,
+      "correct": true,
+      "raw_response": "{\n  \"burner_active\": true,\n  \"heat_type\": \"gas_flame\",\n  \"heat_color\": \"blue\",\n  \"confidence\": 0.98,\n  \"reason\": \"A clear blue gas flame is visibly active under the wok containing vegetables, indicating active heating.\"\n}"
+    },
+    {
+      "image": "unlit_gas_stove",
+      "kind": "burner",
+      "expected": false,
+      "parsed_burner_active": false,
+      "correct": true,
+      "raw_response": "{\n  \"burner_active\": false,\n  \"heat_type\": \"none\",\n  \"heat_color\": \"none\",\n  \"confidence\": 1.0,\n  \"reason\": \"No visible flame or glowing element is present on the burner; the stove appears to be off.\"\n}"
+    },
+    {
+      "image": "milk_boiling_over_induction",
+      "kind": "burner",
+      "expected": true,
+      "parsed_burner_active": true,
+      "correct": true,
+      "raw_response": "{\n  \"burner_active\": true,\n  \"heat_type\": \"glowing_element\",\n  \"heat_color\": \"red\",\n  \"confidence\": 0.98,\n  \"reason\": \"A glowing red electric heating ring is clearly visible directly under the pot on the black glass-ceramic cooktop, indicating active radiant heating.\"\n}"
+    },
+    {
+      "image": "electric_coil_hotplate",
+      "kind": "burner",
+      "expected": false,
+      "parsed_burner_active": false,
+      "correct": true,
+      "raw_response": "{\n  \"burner_active\": false,\n  \"heat_type\": \"none\",\n  \"heat_color\": \"none\",\n  \"confidence\": 1.0,\n  \"reason\": \"No active heat source is visible — no blue gas flame, no orange/yellow flame, and no glowing red/orange electric or radiant element. The burner coil appears cool and unlit.\"\n}"
+    },
+    {
+      "image": "electric_stove",
+      "kind": "burner",
+      "expected": false,
+      "parsed_burner_active": false,
+      "correct": true,
+      "raw_response": "```json\n{\n  \"burner_active\": false,\n  \"heat_type\": \"none\",\n  \"heat_color\": \"none\",\n  \"confidence\": 1.0,\n  \"reason\": \"The image shows a white electric stove with four black coil burners. None of the burners are glowing red or orange, and there are no visible gas flames. The stove appears to be turned off.\"\n}\n```"
+    },
+    {
+      "image": "cw_knob_on_90deg",
+      "kind": "knob",
+      "expected": true,
+      "parsed_is_on": true,
+      "correct": true,
+      "raw_response": "{\n  \"knob_shape\": \"dial_dot\",\n  \"pointer_axis_deg\": 90,\n  \"off_mark_detected\": false,\n  \"is_on\": true,\n  \"confidence\": 0.95\n}"
+    },
+    {
+      "image": "cw_knob_off_1deg",
+      "kind": "knob",
+      "expected": false,
+      "parsed_is_on": true,
+      "correct": false,
+      "raw_response": "[\n  {\n    \"knob_shape\": \"dial_dot\",\n    \"pointer_axis_deg\": 0,\n    \"off_mark_detected\": false,\n    \"is_on\": true,\n    \"confidence\": 0.95\n  }\n]"
+    },
+    {
+      "image": "real_unlit_judge_knob",
+      "kind": "knob",
+      "expected": false,
+      "parsed_is_on": true,
+      "correct": false,
+      "raw_response": "```json\n{\n    \"knob_shape\": \"dial_dot\",\n    \"pointer_axis_deg\": 0,\n    \"off_mark_detected\": true,\n    \"is_on\": true,\n    \"confidence\": 0.9\n}\n```"
+    },
+    {
+      "image": "real_lit_4burner_knob",
+      "kind": "knob",
+      "expected": true,
+      "parsed_is_on": true,
+      "correct": true,
+      "raw_response": "[\n  {\n    \"knob_shape\": \"dial_dot\",\n    \"pointer_axis_deg\": 90,\n    \"off_mark_detected\": false,\n    \"is_on\": true,\n    \"confidence\": 0.95\n  }\n]"
+    }
+  ]
+}

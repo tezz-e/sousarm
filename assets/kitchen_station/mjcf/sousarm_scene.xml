@@ -1,0 +1,109 @@
+<mujoco model="sousarm101_kitchen_scene">
+  <include file="so101_facing_px.xml"/>
+  <compiler angle="radian" meshdir="../../so101/extracted/SO101/assets" autolimits="true"/>
+
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+
+  <visual>
+    <quality shadowsize="0"/>
+    <headlight diffuse="0.72 0.72 0.72" ambient="0.38 0.38 0.38" specular="0.15 0.15 0.15"/>
+    <rgba haze="0.15 0.20 0.28 1"/>
+    <global offwidth="960" offheight="600"/>
+  </visual>
+
+  <asset>
+    <mesh name="stove_chassis" file="../../../../kitchen_station/meshes/stove_chassis.stl"/>
+    <mesh name="drip_bowl" file="../../../../kitchen_station/meshes/drip_bowl.stl"/>
+    <mesh name="burner_coil" file="../../../../kitchen_station/meshes/burner_coil.stl"/>
+    <mesh name="cooking_pot" file="../../../../kitchen_station/meshes/cooking_pot.stl"/>
+    <mesh name="stove_knob" file="../../../../kitchen_station/meshes/stove_knob.stl"/>
+    <mesh name="spoon_rest" file="../../../../kitchen_station/meshes/spoon_rest.stl"/>
+
+    <material name="mat_counter" rgba="0.86 0.85 0.82 1.0" specular="0.15" shininess="0.25"/>
+    <material name="mat_stove_white" rgba="0.95 0.95 0.93 1.0" specular="0.45" shininess="0.6"/>
+    <material name="mat_rubber" rgba="0.10 0.10 0.11 1.0"/>
+    <material name="mat_chrome" rgba="0.80 0.82 0.85 1.0" specular="0.9" shininess="0.9"/>
+    <material name="mat_coil_off" rgba="0.16 0.16 0.18 1.0" specular="0.2"/>
+    <material name="mat_coil_on" rgba="0.52 0.16 0.08 1.0" emission="0.25"/>
+    <material name="mat_pot_dark" rgba="0.12 0.12 0.14 1.0" specular="0.35" shininess="0.5"/>
+    <material name="mat_handle" rgba="0.09 0.09 0.10 1.0"/>
+    <material name="mat_foam" rgba="0.98 0.97 0.93 1.0" specular="0.05"/>
+    <material name="mat_knob_black" rgba="0.08 0.08 0.09 1.0" specular="0.5" shininess="0.6"/>
+    <material name="mat_led_on" rgba="0.95 0.15 0.10 1.0" emission="0.6"/>
+    <material name="mat_led_off" rgba="0.32 0.08 0.08 1.0"/>
+    <material name="mat_ceramic" rgba="0.92 0.90 0.85 1.0" specular="0.4"/>
+    <material name="mat_wood" rgba="0.68 0.43 0.20 1.0" specular="0.1"/>
+    <material name="mat_collar" rgba="0.22 0.24 0.28 1.0"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.25 0.0 1.2" dir="0 0 -1" directional="true" diffuse="0.9 0.9 0.88"/>
+    <light pos="-0.4 -0.4 0.8" dir="0.4 0.4 -0.7" directional="false" diffuse="0.35 0.35 0.4"/>
+
+    <!-- Overhead RGB camera aimed straight down at cooking pot (matches Cyberwave standard-cam) -->
+    <camera name="overhead_cam" pos="0.240 0.095 0.680" xyaxes="1 0 0 0 1 0" fovy="58.72"/>
+    <camera name="iso_cam" pos="0.62 -0.48 0.48" xyaxes="0.62 0.78 0 -0.46 0.37 0.81" fovy="45"/>
+
+    <!-- Countertop slab (top surface z = 0.000 m; SO-101 base at origin) -->
+    <geom name="countertop" type="box" pos="0.20 0.0 -0.020" size="0.36 0.36 0.020" material="mat_counter"/>
+
+    <!-- Dual-Burner Countertop Hotplate Stove (front panel facing -X toward SO-101!) -->
+    <body name="stove_chassis" pos="0.240 0.0 0.0">
+      <geom name="foot_fl" type="cylinder" pos="-0.075 -0.170 0.006" size="0.012 0.006" material="mat_rubber"/>
+      <geom name="foot_bl" type="cylinder" pos=" 0.075 -0.170 0.006" size="0.012 0.006" material="mat_rubber"/>
+      <geom name="foot_fr" type="cylinder" pos="-0.075  0.170 0.006" size="0.012 0.006" material="mat_rubber"/>
+      <geom name="foot_br" type="cylinder" pos=" 0.075  0.170 0.006" size="0.012 0.006" material="mat_rubber"/>
+
+      <geom name="chassis_mesh" type="mesh" pos="0 0 0.012" mesh="stove_chassis" material="mat_stove_white"/>
+      <geom name="led_right_on" type="cylinder" pos="-0.1005 0.040 0.040" euler="0 1.5707963 0" size="0.0045 0.0015" material="mat_led_on" contype="0" conaffinity="0"/>
+      <geom name="led_left_off" type="cylinder" pos="-0.1005 -0.040 0.040" euler="0 1.5707963 0" size="0.0045 0.0015" material="mat_led_off" contype="0" conaffinity="0"/>
+      <geom name="brand_badge" type="box" pos="-0.1005 0.0 0.040" size="0.001 0.016 0.004" material="mat_rubber" contype="0" conaffinity="0"/>
+
+      <!-- Left Burner (empty spiral coil) -->
+      <geom name="drip_left" type="mesh" pos="0 -0.095 0.068" mesh="drip_bowl" material="mat_chrome" contype="0" conaffinity="0"/>
+      <geom name="coil_left" type="mesh" pos="0 -0.095 0.068" mesh="burner_coil" material="mat_coil_off" contype="0" conaffinity="0"/>
+      <geom name="knob_left_static" type="mesh" pos="-0.100 -0.095 0.040" mesh="stove_knob" material="mat_knob_black"/>
+
+      <!-- Right Burner (active coil beneath saucepan) -->
+      <geom name="drip_right" type="mesh" pos="0 0.095 0.068" mesh="drip_bowl" material="mat_chrome" contype="0" conaffinity="0"/>
+      <geom name="coil_right" type="mesh" pos="0 0.095 0.068" mesh="burner_coil" material="mat_coil_on" contype="0" conaffinity="0"/>
+
+      <!-- Active Front-Panel Rotary Knob (hinge axis -X: 0 = OFF, pi/2 = HIGH) -->
+      <body name="stove_knob" pos="-0.100 0.095 0.040">
+        <joint name="stove_knob_joint" type="hinge" axis="-1 0 0" limited="true" range="0 1.5707963" armature="0.005" damping="0.35" frictionloss="0.04"/>
+        <geom name="knob_right_mesh" type="mesh" mesh="stove_knob" mass="0.04" material="mat_knob_black" contype="0" conaffinity="0"/>
+        <geom name="knob_fin_col" type="box" pos="-0.012 0 0" size="0.008 0.0055 0.017" mass="0.001" rgba="0 0 0 0" friction="1.5 0.02 0.01" contype="1" conaffinity="1"/>
+        <site name="knob_grip_site" pos="-0.022 0 0" size="0.004" rgba="1 0.4 0 0.5"/>
+        <site name="knob_fin_center" pos="-0.010 0 0" size="0.004" rgba="0.2 1 0.2 0.5"/>
+      </body>
+
+      <!-- Smooth Revolved Dark Nonstick Saucepan -->
+      <body name="pot" pos="0.0 0.095 0.080">
+        <geom name="pot_mesh" type="mesh" mesh="cooking_pot" material="mat_pot_dark"/>
+        <geom name="pot_handle" type="cylinder" pos="0 0.128 0.068" euler="1.42 0 0" size="0.011 0.0575" material="mat_handle"/>
+        <geom name="pot_handle_bracket" type="box" pos="0 0.078 0.062" size="0.011 0.010 0.009" material="mat_chrome"/>
+        <site name="pot_center" pos="0 0 0.040" size="0.005" rgba="0.2 0.8 1.0 0.4"/>
+
+        <!-- Prismatic white foam disk driven by coupled thermal-fluid ODE (buoyant: gravcomp=1) -->
+        <body name="foam_disk" pos="0 0 0.020" gravcomp="1">
+          <joint name="foam_height_joint" type="slide" axis="0 0 1" range="0.0 0.065" damping="2.0"/>
+          <geom name="foam_geom" type="cylinder" size="0.067 0.005" mass="0.05" material="mat_foam" contype="0" conaffinity="0"/>
+        </body>
+      </body>
+    </body>
+
+    <!-- Ceramic Spoon Rest + Collared Wooden Spoon -->
+    <body name="spoon_rest" pos="0.190 -0.275 0.0">
+      <geom name="spoon_rest_mesh" type="mesh" mesh="spoon_rest" material="mat_ceramic"/>
+      <geom name="spoon_handle" type="cylinder" pos="-0.005 0 0.018" euler="0 1.5707963 0" size="0.0055 0.080" material="mat_wood" contype="0" conaffinity="0"/>
+      <geom name="spoon_collar" type="box" pos="-0.030 0 0.019" size="0.014 0.008 0.008" material="mat_collar" contype="0" conaffinity="0"/>
+      <geom name="spoon_bowl" type="cylinder" pos="0.080 0 0.017" size="0.022 0.003" material="mat_wood" contype="0" conaffinity="0"/>
+      <site name="spoon_dock_site" pos="0 0 0.032" size="0.004" rgba="0.2 1 0.4 0.5"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="foam_height_act" joint="foam_height_joint" kp="120.0" ctrlrange="0.0 0.065"/>
+    <position name="stove_knob_act" joint="stove_knob_joint" kp="6.0" ctrlrange="0.0 1.5707963"/>
+  </actuator>
+</mujoco>
