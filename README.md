@@ -2,13 +2,17 @@
 
 A simulated stove-side cooking assistant for the SO-101 6-DOF arm, built for the Cyberwave Builders Program (Cohort 3, Simulation Track).
 
-When milk starts to boil over, the arm watches the pot from one wrist-mounted camera. It turns the stove knob off through physical contact, checks underneath the pot that the burner is off, and raises an alert once the foam drops.
+When milk starts to boil over, the arm watches the pot from one wrist-mounted camera, turns the stove knob off through physical contact, checks underneath the pot that the burner is off, and raises an alert once the foam drops. It also runs a separate stirring task that picks up an upright wooden spoon, stirs the pot with an RL policy, and puts the spoon back in its holder.
 
-## Demo video
+## Demo videos
+
+Boil-over shutoff (recorded from the Cyberwave dashboard):
 
 <video src="./docs/demo.mp4" controls width="100%"></video>
 
-If inline playback does not load in your browser, open [`docs/demo.mp4`](./docs/demo.mp4) directly (56 s, 5.4 MB). It shows the Cyberwave 3D scene next to the live upright `wrist_cam` feed from sweep through knob shutoff and alert.
+If inline playback does not load, open [`docs/demo.mp4`](./docs/demo.mp4) directly (56 s, 5.4 MB). It shows the Cyberwave 3D scene next to the upright `wrist_cam` feed from sweep through knob shutoff and alert.
+
+Autonomous stirring (rendered from local MuJoCo, burner off): [`docs/stir_demo.mp4`](./docs/stir_demo.mp4) (32 s, 4.8 MB). It shows `YOLOE-11s` + HSV collar detection, `wrist_cam` servoing, free-body contact pickup, a 3-loop MJX Stir-RL orbit with zero wall hits, and stereo re-docking. See [Cyberwave and local MuJoCo](#cyberwave-and-local-mujoco) for why this clip is rendered locally.
 
 ## Decision and architecture map
 
@@ -46,11 +50,12 @@ A turned knob does not prove the heat is off. After twisting, the arm dips to in
 
 Cyberwave hosts the 3D scene (`so101`, a custom `hotplate_stove` with 6 procedural STL meshes, and `wrist_cam`). It streams live RGB frames through `wcam.get_frame("numpy")`, mirrors joint and knob positions via `twin.joints.set`, and displays alerts via `so101.alerts.create`.
 
-Three environment details keep part of the loop local:
+Four environment details keep part of the loop local:
 
 - Contact physics for the knob: Cyberwave's `hotplate_stove` defaults `stove_knob_joint` to `0.0`, so the knob returns from `90°` to `0°` on its own in `1.5 s`. Rollouts run on a local MuJoCo twin (`assets/kitchen_station/mjcf/sousarm_mjx_rl.xml`) with no knob actuator. That forces the arm to move the knob through friction before each step mirrors back into Cyberwave.
 - Local policy inference: `import-policy` is in early access per workspace (`HTTP 403`), and `regenerate_scene_cfg` expects a simplified collision mesh on the base link of `the-robot-studio/so101` (`HTTP 400`). Exporting weights to NumPy keeps runtime inference small with no GPU needed.
 - Local and Colab perception: hosted `google/models/gemini-25-flash` calls return `HTTP 402` on the current workspace account. Live detection runs locally with `YOLOE-11s` and OpenCV. An optional Colab T4 bridge (`src/sousarm/perception/colab_vlm_bridge.py`) runs `Qwen/Qwen3.5-4B` on real stove photos.
+- Free-body stirring and video capture: Cyberwave has no runtime weld or attach constraint for a held tool, and the hosted SO-101 STL jaws lack friction pads so a free-body (`fixed_base=False`) spoon slips during lift. Keeping the spoon `fixed_base=True` stops it from falling, but Cyberwave then skips streaming its pose to the browser's Three.js viewport, and `teleport_twin_in_simulation` runs at roughly 1.4 Hz (650 to 700 ms per HTTP call) against 15 to 30 Hz MQTT joint updates, which makes the spoon jitter. Local MuJoCo (`assets/kitchen_station/mjcf/sousarm_stir_scene.xml`) renders `docs/stir_demo.mp4` at 30 fps with real contact physics; live runs of `scripts/run_cyberwave_stir_demo.py` still mirror poses into Cloud MuJoCo and post `SimmerStirComplete` alerts.
 
 ## Results
 
@@ -83,7 +88,9 @@ Tested with `scripts/eval_real_world_perception.py` on 7 images with no HSV fall
 
 Simmer stirring (`simmer_report.json`): un-stirred foam peaked at `110.0 mm` (boil-over). Intermittent stirring at a `33.3%` servo duty cycle kept it at `98.3 mm`.
 
-Unit tests: 40/40 passing (`pytest -v`).
+Offline Stir-RL evaluation (`eval_stir_rl_honest_report.json`, 100 unseen-perturbation episodes): residual Stir-RL raised zero-hit episodes from `16.0%` (open-loop IK) to `50.0%` and dropped mean pot wall hits from `22.1` to `9.92` (`26.8 mm` vs `32.43 mm` tracking error). The standalone run recorded in `docs/stir_demo.mp4` kept the spoon inside the pot for `100.0%` of the orbit with `0` wall hits and re-docked `5.8 mm` from the holder center.
+
+Unit tests: 45/45 passing (`pytest -v`).
 
 ## Running it
 
@@ -94,10 +101,15 @@ uv venv --python 3.13 .venv
 uv pip install --python .venv\Scripts\python.exe -e ".[dev]"
 .\.venv\Scripts\python.exe -m pytest -v
 
-# Zero-credit local dry run
+# Zero-credit local dry run (boil-over)
 .\.venv\Scripts\python.exe scripts\run_cyberwave_wrist_demo.py --dry-run
 
-# Live Cyberwave simulation run
+# Unified demo launcher (pick boil-over, stir, or both in sequence)
+.\.venv\Scripts\python.exe -u scripts\run_demo.py --task stir --dry-run --record-mp4 docs\stir_demo.mp4
+.\.venv\Scripts\python.exe -u scripts\run_demo.py --task boilover
+.\.venv\Scripts\python.exe -u scripts\run_demo.py --task full --record-mp4 docs\stir_demo.mp4
+
+# Live Cyberwave simulation run (boil-over directly)
 .\.venv\Scripts\python.exe scripts\run_cyberwave_wrist_demo.py --detector hybrid --keep-alive-s 30
 
 # Unmasked 120-episode unseen-geometry evals
@@ -118,6 +130,6 @@ uv pip install --python .venv\Scripts\python.exe -e ".[dev]"
 - `src/sousarm/sim/`: coupled thermal-fluid foam model
 - `src/sousarm/backends/`: local MuJoCo and Cyberwave SDK adapters
 - `assets/kitchen_station/`: procedural stove meshes and MJCF scenes
-- `docs/`: demo video and decision map
+- `docs/`: demo videos (`demo.mp4`, `stir_demo.mp4`) and decision map
 - `scripts/`: demo runner, Colab MJX and VLM scripts, evaluators
-- `tests/`: 9 test modules (40 tests)
+- `tests/`: 10 test modules (45 tests)

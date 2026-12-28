@@ -1,0 +1,21 @@
+{
+  "environment_id": "143b12ac-5203-4c30-9abb-50c881c9d6a7",
+  "hotplate_stove_asset_uuid": "4ae6375d-c363-4dc4-95e6-55e3bce58973",
+  "hotplate_stove_twin_uuid": "8007f249-195a-409d-96dc-a228f007ce7f",
+  "spoon_holder_asset_uuid": "8f9bdaa3-bd3e-462e-9015-2df92a3f5294",
+  "spoon_holder_urdf_project_uuid": "77202217-3e06-44c9-bd06-c74b5647bf96",
+  "spoon_holder_twin_uuid": "3e70fbfd-28a9-4d22-9957-d57a998b70c6",
+  "spoon_holder_xyz": [
+    0.02,
+    -0.085,
+    0.04
+  ],
+  "wooden_spoon_asset_uuid": "292e1744-473a-467f-9c21-c77b39dbedeb",
+  "wooden_spoon_urdf_project_uuid": "0e9088a3-df1b-475c-b4c7-cbed73766bdb",
+  "wooden_spoon_twin_uuid": "551969c3-6938-490b-8892-8d4f400d2311",
+  "wooden_spoon_xyz": [
+    0.02,
+    -0.085,
+    0.049
+  ]
+}

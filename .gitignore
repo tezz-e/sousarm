@@ -15,9 +15,5 @@ assets/so101/so101_new_calib.zip
 datasets/
 yoloe-*.pt
 mobileclip_*.ts
-HANDOFF.md
-PLAN.md
-application_copy.md
-cyberwave_sdk_and_research.md
-technical_planner.md
+docs/notes/
 

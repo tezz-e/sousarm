@@ -1,0 +1,18 @@
+{
+  "weights": "sousarm_stir_rl_weights.npz",
+  "randomization": "unseen pot_xy=\u00b12.0cm, pot_z=\u00b10.8cm, spoon_offset=\u00b11.0cm, arm_jitter=\u00b15\u00b0, ema=[0.55,0.95], delay=0-1 step, obs_noise=0.020",
+  "open_loop_ik_baseline": {
+    "episodes": 100,
+    "in_pot_pct": 97.9,
+    "zero_hit_episodes_pct": 16.0,
+    "mean_hits_per_ep": 22.1,
+    "mean_tracking_err_mm": 32.43
+  },
+  "residual_stir_rl": {
+    "episodes": 100,
+    "in_pot_pct": 93.9,
+    "zero_hit_episodes_pct": 50.0,
+    "mean_hits_per_ep": 9.92,
+    "mean_tracking_err_mm": 26.8
+  }
+}

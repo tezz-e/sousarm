@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<robot name="sousarm_wooden_spoon">
+  <material name="mat_wood_bowl">
+    <color rgba="0.72 0.45 0.22 1.0"/>
+  </material>
+  <material name="mat_wood_shaft">
+    <color rgba="0.74 0.47 0.23 1.0"/>
+  </material>
+  <material name="mat_collar">
+    <color rgba="0.16 0.18 0.22 1.0"/>
+  </material>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.115" rpy="0 0 0"/>
+      <mass value="0.038"/>
+      <inertia ixx="0.00018" ixy="0" ixz="0" iyy="0.00018" iyz="0" izz="0.00001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/spoon_bowl.stl"/></geometry>
+      <material name="mat_wood_bowl"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/spoon_shaft.stl"/></geometry>
+      <material name="mat_wood_shaft"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/spoon_collar.stl"/></geometry>
+      <material name="mat_collar"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.028" rpy="0 0 0"/>
+      <geometry><box size="0.040 0.012 0.052"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.140" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.0058" length="0.184"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.170" rpy="0 0 0"/>
+      <geometry><box size="0.018 0.011 0.056"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.201" rpy="0 0 0"/>
+      <geometry><box size="0.024 0.019 0.006"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.139" rpy="0 0 0"/>
+      <geometry><box size="0.024 0.019 0.006"/></geometry>
+    </collision>
+  </link>
+</robot>

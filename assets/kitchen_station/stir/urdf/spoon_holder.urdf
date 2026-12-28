@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<robot name="sousarm_spoon_holder">
+  <material name="mat_ceramic">
+    <color rgba="0.86 0.80 0.72 1.0"/>
+  </material>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.038" rpy="0 0 0"/>
+      <mass value="0.356"/>
+      <inertia ixx="0.00038" ixy="0" ixz="0" iyy="0.00038" iyz="0" izz="0.00024"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/spoon_holder.stl"/></geometry>
+      <material name="mat_ceramic"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.00400" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.03000" length="0.00800"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.02850 0.00000 0.05200" rpy="0 0 0.00000"/>
+      <geometry><box size="0.00700 0.02432 0.08800"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.02015 0.02015 0.05200" rpy="0 0 0.78540"/>
+      <geometry><box size="0.00700 0.02432 0.08800"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.00000 0.02850 0.05200" rpy="0 0 1.57080"/>
+      <geometry><box size="0.00700 0.02432 0.08800"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.02015 0.02015 0.05200" rpy="0 0 2.35619"/>
+      <geometry><box size="0.00700 0.02432 0.08800"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.02850 0.00000 0.05200" rpy="0 0 3.14159"/>
+      <geometry><box size="0.00700 0.02432 0.08800"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.02015 -0.02015 0.05200" rpy="0 0 3.92699"/>
+      <geometry><box size="0.00700 0.02432 0.08800"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00000 -0.02850 0.05200" rpy="0 0 4.71239"/>
+      <geometry><box size="0.00700 0.02432 0.08800"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.02015 -0.02015 0.05200" rpy="0 0 5.49779"/>
+      <geometry><box size="0.00700 0.02432 0.08800"/></geometry>
+    </collision>
+  </link>
+</robot>
